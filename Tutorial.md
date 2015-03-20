@@ -2,7 +2,7 @@ Tutorial
 ========
 
 
-What is haskell-relational-record?
+what is haskell-relational-record?
 ------------------------------
 
 haskell-relational-record is a set of packages for accessing databases from Haskell.  It has the following features:
@@ -21,7 +21,7 @@ It consists of the following seven packages:
 - relational-query-HDBC
 
 
-Install
+install
 -------
 
 Like other Haskell packages, haskell-relational-record is [available on hackage](http://hackage.haskell.org/package/relational-record) and can be installed with `cabal`.
@@ -40,7 +40,7 @@ $ cabal install relational-record
 ```
 
 
-Simple Example
+simple example
 --------------
 
 This tutorial will show how to use haskell-relational-record to access a database.
@@ -74,7 +74,7 @@ $ createdb testdb
 $ psql -f create.sql testdb
 ```
 
-### Connect to the Database and Pull out the Info for the `item` Table
+### connect to database and extract info for `item` table
 
 We create a `DataSource` module, and define the `connect` function.
 
@@ -119,15 +119,13 @@ data Item = Item
 
 Additional helper functions are also created.
 
-### クエリを記述する
+### write a query
 
-クエリを構築していきます。
-
-今回は、「100円以下の商品の名前を取得する」というクエリ `lessThan100yen` を作ってみます。以下のようになります。
+Below, we create a query `lessThan100dollars` that retrieves all items less than $100.
 
 ```haskell
 module Query
-    ( lessThan100yen
+    ( lessThan100dollars
     ) where
 
 import Database.Relational.Query
@@ -135,19 +133,19 @@ import Database.Relational.Query
 import Item (Item, item)
 import qualified Item as I
 
-lessThan100yen :: Relation () String
-lessThan100yen = relation $ do
+lessThan100dollars :: Relation () String
+lessThan100dollars = relation $ do
     i <- query item
     wheres $ i ! I.price' .<. value 100
     return (i ! I.itemName')
 ```
 
-この `Relation p r` 型は `Show` クラスのインスタンスになっていて、 `show` すると作られた SQL を見ることができます。
+This `Relation p r` is an instance of the `Show` class, so if you `show` it you can see the raw SQL.
 
 ```sh
 $ ghci
 Prelude> :l Query.hs
-*Query> lessThan100yen
+*Query> lessThan100dollars
 SELECT T0.item_name AS f0 FROM TUTORIAL.item AS T0 WHERE (T0.price < 100)
 ```
 
@@ -164,15 +162,15 @@ import Database.HDBC.Session (withConnectionIO, handleSqlError')
 import Database.HDBC.Record.Query (runQuery)
 
 import DataSource (connect)
-import Query (lessThan100yen)
+import Query (lessThan100dollars)
 
 main :: IO ()
 main = handleSqlError' $ withConnectionIO connect $ \conn -> do
-    names <- runQuery conn (relationalQuery lessThan100yen) ()
+    names <- runQuery conn (relationalQuery lessThan100dollars) ()
     print names
 ```
 
-先程作った `lessThan100yen` は、`runQuery` すると `IO [String]` 型になります。
+先程作った `lessThan100dollars` は、`runQuery` すると `IO [String]` 型になります。
 
 実行してみます。
 
