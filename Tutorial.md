@@ -5,12 +5,12 @@ Tutorial
 What is haskell-relational-record?
 ------------------------------
 
-haskell-relational-record is a set of packages for accessing databases from Haskell.  It has the following features.
+haskell-relational-record is a set of packages for accessing databases from Haskell.  It has the following features:
 
 - ability to create type-safe SQL from pure Haskell
 - automatic creation of Haskell record types by Template Haskell
 
-It consists of the following seven packages.
+It consists of the following seven packages:
 
 - names-th
 - sql-words
@@ -32,7 +32,7 @@ However, the package name is different from the repository name.
 $ cabal install relational-record
 ```
 
-A sandboxed environment can be installed like the following.
+A sandboxed environment can be installed with the following commands.
 
 ```sh
 $ cabal sandbox init
@@ -43,13 +43,13 @@ $ cabal install relational-record
 Simple Example
 --------------
 
-haskell-relational-record can be used to access a database like the following.
+This tutorial will show how to use haskell-relational-record to access a database.
 
 In order to follow along this tutorial, you will need to install all the packages provided by haskell-relational-record, along with [HDBC-postgresql](http://hackage.haskell.org/package/HDBC-postgresql).  This tutorial will use PostgreSQL.
 
-### Define `TUTORIAL` Table
+### Define `item` table
 
-The SQL to define the `TUTORIAL` table and insert sample data is below.
+The SQL to define the `item` table and insert sample data is below.
 
 ```sql
 /* create.sql */
@@ -74,9 +74,9 @@ $ createdb testdb
 $ psql -f create.sql testdb
 ```
 
-### データベースと接続し、テーブルの型情報を取得する
+### Connect to the Database and Pull out the Info for the `item` Table
 
-あるモジュール(ここでは DataSource モジュール)に、データベースとのコネクション(`connect`)を作ります。
+We create a `DataSource` module, and define the `connect` function.
 
 ```haskell
 module DataSource
@@ -89,8 +89,7 @@ connect :: IO Connection
 connect = connectPostgreSQL "dbname=testdb"
 ```
 
-次に、item テーブルの情報を先程作ったコネクションと Template Haskell を使って取得するモジュールを作ります。
-Template Haskell のエラーや名前の衝突を避けるため、1テーブル1モジュールにするのが普通です。
+Next, we create an `Item` module that will use Template Haskell to pull out the information for the `item` table.  In order to avoid errors and namespace collisions while using Template Haskell, it is recommended to define a separate module for each table.
 
 ```haskell
 {-# LANGUAGE TemplateHaskell, MultiParamTypeClasses, FlexibleInstances #-}
@@ -106,9 +105,9 @@ import DataSource (connect)
 $(defineTableFromDB connect driverPostgreSQL "TUTORIAL" "item" [derivingShow])
 ```
 
-以上によって、 item テーブルのレコードの型に対応した Haskell の型が自動生成されます。
+With the above code, the we are able to a Haskell record type corresponding to the `item` table is automatically generated.
 
-この場合は、下の Item という型が作られます。
+The following `Item` data type will be generated.
 
 ```haskell
 data Item = Item
@@ -118,8 +117,7 @@ data Item = Item
     } deriving (Show)
 ```
 
-また、この他にも様々な補助関数が作られます。
-
+Additional helper functions are also created.
 
 ### クエリを記述する
 
