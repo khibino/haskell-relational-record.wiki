@@ -47,7 +47,7 @@ This tutorial will show how to use haskell-relational-record to access a databas
 
 In order to follow along this tutorial, you will need to install all the packages provided by haskell-relational-record, along with [HDBC-postgresql](http://hackage.haskell.org/package/HDBC-postgresql).  This tutorial will use PostgreSQL.
 
-### Define `item` table
+### define `item` table
 
 The SQL to define the `item` table and insert sample data is below.
 
