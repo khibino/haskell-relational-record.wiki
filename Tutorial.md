@@ -1,16 +1,16 @@
-チュートリアル
-==============
+Tutorial
+========
 
 
-haskell-relational-record とは
+What is haskell-relational-record?
 ------------------------------
 
-haskell-relational-record は、 Haskell からデータベースにアクセスするためのパッケージ群です。以下のような特徴があります。
+haskell-relational-record is a set of packages for accessing databases from Haskell.  It has the following features.
 
-- 型安全な SQL を、 Haskell の構文のみで構築できる。
-- Template Haskell によって、レコードの型に対応する Haskell の型を自動生成できる。
+- ability to create type-safe SQL from pure Haskell
+- automatic creation of Haskell record types by Template Haskell
 
-以下の7つのパッケージで構成されています。
+It consists of the following seven packages.
 
 - names-th
 - sql-words
