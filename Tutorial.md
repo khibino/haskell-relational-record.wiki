@@ -21,18 +21,18 @@ It consists of the following seven packages.
 - relational-query-HDBC
 
 
-インストール
-------------
+Install
+-------
 
-他のpackageと同様、haskell-relational-recordは[hackageで公開](http://hackage.haskell.org/package/relational-record)されていますので、`cabal`コマンドでインストールできます。
+Like other Haskell packages, haskell-relational-record is [available on hackage](http://hackage.haskell.org/package/relational-record) and can be installed with `cabal`.
 
-リポジトリ名とパッケージ名が異なるのでご注意ください。
+However, the package name is different from the repository name.
 
 ```sh
 $ cabal install relational-record
 ```
 
-cabal sandbox 環境を使うときは、以下のようにします。
+A sandboxed environment can be installed like the following.
 
 ```sh
 $ cabal sandbox init
