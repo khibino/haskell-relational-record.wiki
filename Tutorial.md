@@ -150,9 +150,9 @@ SELECT T0.item_name AS f0 FROM TUTORIAL.item AS T0 WHERE (T0.price < 100)
 ```
 
 
-### クエリを発行する
+### run the query
 
-作ったクエリを発行するには、以下のようにします。
+We can run the query with the `runQuery` method.
 
 ```haskell
 module Main where
@@ -170,9 +170,9 @@ main = handleSqlError' $ withConnectionIO connect $ \conn -> do
     print names
 ```
 
-先程作った `lessThan100dollars` は、`runQuery` すると `IO [String]` 型になります。
+When passing `lessThan100dollars` to the `runQuery` method, it returns `IO [String]`.
 
-実行してみます。
+Let's try running it.
 
 ```sh
 $ runghc main.hs
@@ -181,6 +181,6 @@ PostgreSQL: getPrimaryKey: primary key = ["item_id"]
 ["orange"]
 ```
 
-`["orange"]` と出力されているので、きちんと100円未満の商品を取得できていることがわかります。
+This returns `["orange"]`, which is the only item less than $100.
 
-\# "PostgreSQL: ..." というのは item テーブルの情報を取得したときのログです。
+\# The lines starting with "PostgreSQL: ..." are the logs of fetching data from the `item` table.
