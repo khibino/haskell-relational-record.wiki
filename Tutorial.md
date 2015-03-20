@@ -40,16 +40,16 @@ $ cabal install relational-record
 ```
 
 
-簡単な例
---------
+Simple Example
+--------------
 
-haskell-relational-record を使ったデータベースへのアクセスは、以下のようにすると行うことができます。
+haskell-relational-record can be used to access a database like the following.
 
-また、この例を実行するためには haskell-relational-record のパッケージ群に加えて、[HDBC-postgresql](http://hackage.haskell.org/package/HDBC-postgresql) も必要です。
+In order to follow along this tutorial, you will need to install all the packages provided by haskell-relational-record, along with [HDBC-postgresql](http://hackage.haskell.org/package/HDBC-postgresql).  This tutorial will use PostgreSQL.
 
-### DBにテーブルを定義する
+### Define `TUTORIAL` Table
 
-今回は以下のように定義します。使うデータベースは PostgreSQL とします。
+The SQL to define the `TUTORIAL` table and insert sample data is below.
 
 ```sql
 /* create.sql */
@@ -67,13 +67,12 @@ insert into TUTORIAL.item (item_id, item_name, price) values (1, 'orange', 80);
 insert into TUTORIAL.item (item_id, item_name, price) values (2, 'apple', 120);
 ```
 
-使うデータベース名は `testdb` とします。
+The following command is used to create the `testdb` database and run the above SQL.
 
 ```sh
 $ createdb testdb
 $ psql -f create.sql testdb
 ```
-
 
 ### データベースと接続し、テーブルの型情報を取得する
 
