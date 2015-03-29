@@ -105,7 +105,7 @@ import DataSource (connect)
 $(defineTableFromDB connect driverPostgreSQL "TUTORIAL" "item" [derivingShow])
 ```
 
-With the above code, the we are able to a Haskell record type corresponding to the `item` table is automatically generated.
+With the above code, the Haskell record type corresponding to the `item` table is automatically generated.
 
 The following `Item` data type will be generated.
 
