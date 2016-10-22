@@ -11,16 +11,6 @@ haskell-relational-record is a set of packages for accessing databases from Hask
 - ability to create type-safe SQL from pure Haskell
 - automatic creation of Haskell record types by Template Haskell
 
-It consists of the following seven packages:
-
-- names-th
-- sql-words
-- persistable-record
-- relational-query
-- relational-schemas
-- HDBC-session
-- relational-query-HDBC
-
 
 install
 -------
