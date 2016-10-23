@@ -15,6 +15,12 @@ haskell-relational-record is a set of packages for accessing databases from Hask
 install
 -------
 
+Note: links to install methods of project site - 
+[Debian](http://khibino.github.io/haskell-relational-record/quickstart.html#install-on-debian),
+[OpenSUSE](http://khibino.github.io/haskell-relational-record/quickstart.html#install-on-opensuse),
+[stack](http://khibino.github.io/haskell-relational-record/quickstart.html#build-with-stack),
+[cabal](http://khibino.github.io/haskell-relational-record/quickstart.html#build-with-cabal)
+
 Like other Haskell packages, haskell-relational-record is [available on hackage](http://hackage.haskell.org/package/relational-record) and can be installed with `cabal`.
 
 However, the package name is different from the repository name.
