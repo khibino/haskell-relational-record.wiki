@@ -1,7 +1,7 @@
 Tutorial
 ========
 
-Note: Cooler and more detailed tutorial is available in [the project website](http://khibino.github.io/haskell-relational-record/).
+Note: Cooler and newer tutorial is available in [the project website](http://khibino.github.io/haskell-relational-record/).
 
 what is haskell-relational-record?
 ------------------------------
