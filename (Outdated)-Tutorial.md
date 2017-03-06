@@ -1,7 +1,7 @@
 Tutorial
 ========
 
-Note: This tutorial is outdated. Cooler and newer tutorial is available in [the project website](http://khibino.github.io/haskell-relational-record/).
+Note: This tutorial is outdated. Cooler and newer tutorial is available in [the project website](https://khibino.github.io/haskell-relational-record/).
 
 what is haskell-relational-record?
 ------------------------------
@@ -16,12 +16,12 @@ install
 -------
 
 Note: links to install methods of project site - 
-[Debian](http://khibino.github.io/haskell-relational-record/quickstart.html#install-on-debian),
-[OpenSUSE](http://khibino.github.io/haskell-relational-record/quickstart.html#install-on-opensuse),
-[stack](http://khibino.github.io/haskell-relational-record/quickstart.html#build-with-stack),
-[cabal](http://khibino.github.io/haskell-relational-record/quickstart.html#build-with-cabal)
+[Debian](https://khibino.github.io/haskell-relational-record/quickstart.html#install-on-debian),
+[OpenSUSE](https://khibino.github.io/haskell-relational-record/quickstart.html#install-on-opensuse),
+[stack](https://khibino.github.io/haskell-relational-record/quickstart.html#build-with-stack),
+[cabal](https://khibino.github.io/haskell-relational-record/quickstart.html#build-with-cabal)
 
-Like other Haskell packages, haskell-relational-record is [available on hackage](http://hackage.haskell.org/package/relational-record) and can be installed with `cabal`.
+Like other Haskell packages, haskell-relational-record is [available on hackage](https://hackage.haskell.org/package/relational-record) and can be installed with `cabal`.
 
 However, the package name is different from the repository name.
 
@@ -42,7 +42,7 @@ simple example
 
 This tutorial will show how to use haskell-relational-record to access a database.
 
-In order to follow along this tutorial, you will need to install all the packages provided by haskell-relational-record, along with [HDBC-postgresql](http://hackage.haskell.org/package/HDBC-postgresql).  This tutorial will use PostgreSQL.
+In order to follow along this tutorial, you will need to install all the packages provided by haskell-relational-record, along with [HDBC-postgresql](https://hackage.haskell.org/package/HDBC-postgresql).  This tutorial will use PostgreSQL.
 
 ### define `item` table
 
