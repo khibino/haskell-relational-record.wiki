@@ -1,2 +1,2 @@
 There used to be old contents, so moved it to another URL.
-Newer information is available in [Quick Start](http://khibino.github.io/haskell-relational-record/quickstart.html) or [Tutorial](http://khibino.github.io/haskell-relational-record/tutorial.html) on [Haskell Relational Record Project Site](http://khibino.github.io/haskell-relational-record/)
+Newer information is available in [Quick Start](https://khibino.github.io/haskell-relational-record/quickstart.html) or [Tutorial](https://khibino.github.io/haskell-relational-record/tutorial.html) on [Haskell Relational Record Project Site](https://khibino.github.io/haskell-relational-record/)
